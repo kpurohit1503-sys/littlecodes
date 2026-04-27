@@ -1,0 +1,24 @@
+class Solution {
+public:
+    int coinChange(vector<int>& coins, int amount) {
+        if (amount == 0) return 0;
+
+        int n = coins.size();
+        if (n == 0) return -1;
+
+        sort(coins.begin(), coins.end());
+
+        int count = 0;
+        int i = n - 1;
+
+        while (amount > 0 && i >= 0) {
+            while (coins[i] <= amount) {
+                amount -= coins[i];
+                count++;
+            }
+            i--;
+        }
+
+        return (amount == 0) ? count : -1;
+    }
+};
